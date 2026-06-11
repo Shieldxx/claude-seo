@@ -149,13 +149,29 @@ def fetch_page_data(url: str) -> dict:
     """
     result = {"status_code": None, "html": None, "parsed": None, "error": None}
 
-    # Step 1: Fetch the page via fetch_page.py
+    # Force UTF-8 on child stdio so non-Latin-1 page content (Czech, German,
+    # Polish, Hungarian, etc.) round-trips through the subprocess pipes. On
+    # Windows the default pipe encoding is cp1252, which either raises
+    # UnicodeEncodeError or silently mojibakes any char outside Latin-1
+    # (e.g. the title separator "·" becomes "Â·"), producing false drift.
+    child_env = dict(os.environ)
+    child_env["PYTHONIOENCODING"] = "utf-8"
+
+    # Step 1: Fetch the page via fetch_page.py.
+    # Read HTML from stdout directly rather than via "--output /dev/stdout":
+    # /dev/stdout is a POSIX file abstraction that does not exist on Windows,
+    # so open() inside fetch_page.py raises FileNotFoundError there and the
+    # baseline aborts before any HTML is captured. With no --output flag,
+    # fetch_page.py writes the HTML to stdout and "Status: NNN" to stderr,
+    # which is exactly what this function already consumes below.
     fetch_script = os.path.join(SCRIPTS_DIR, "fetch_page.py")
     try:
         proc = subprocess.run(
-            [sys.executable, fetch_script, url, "--output", "/dev/stdout"],
+            [sys.executable, fetch_script, url],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            env=child_env,
             timeout=60,
         )
     except subprocess.TimeoutExpired:
@@ -182,6 +198,8 @@ def fetch_page_data(url: str) -> dict:
             input=html_content,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            env=child_env,
             timeout=30,
         )
     except subprocess.TimeoutExpired:

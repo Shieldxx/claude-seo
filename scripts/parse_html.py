@@ -225,6 +225,15 @@ def parse_html(html: str, base_url: Optional[str] = None) -> dict:
 
 
 def main():
+    # Force UTF-8 on stdio. drift_baseline.py sets PYTHONIOENCODING when it
+    # invokes us as a subprocess, but this guard also covers direct invocation
+    # (e.g. `type page.html | python parse_html.py` on Windows), where stdin
+    # defaults to cp1252 and would mojibake non-Latin-1 content before parsing.
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
     parser = argparse.ArgumentParser(description="Parse HTML for SEO analysis")
     parser.add_argument("file", nargs="?", help="HTML file to parse")
     parser.add_argument("--url", "-u", help="Base URL for resolving links")
