@@ -14,7 +14,7 @@ argument-hint: "[cz] <url>"
 license: MIT
 metadata:
   author: David Kohout (Shieldxx)
-  version: "2.0.0"
+  version: "2.0.1"
   category: seo
 ---
 
