@@ -21,6 +21,7 @@ Original concept: Chris Muller (Pro Hub Challenge)
 | es-MX | , | . | 1,234.56 |
 | ja-JP | , | . | 1,234 |
 | pt-BR | . | , | 1.234,56 |
+| cs-CZ | (space) | , | 1 234,56 |
 | it-IT | . | , | 1.234,56 |
 | nl-NL | . | , | 1.234,56 |
 | ko-KR | , | . | 1,234 |
@@ -35,6 +36,7 @@ Original concept: Chris Muller (Pro Hub Challenge)
 | de-DE | DD.MM.YYYY | 14.04.2026 |
 | fr-FR | DD/MM/YYYY | 14/04/2026 |
 | es-ES | DD/MM/YYYY | 14/04/2026 |
+| cs-CZ | DD. MM. RRRR | 1. 1. 2026 |
 | ja-JP | YYYY/MM/DD or YYYY年MM月DD日 | 2026/04/14 |
 | pt-BR | DD/MM/YYYY | 14/04/2026 |
 | ko-KR | YYYY.MM.DD | 2026.04.14 |
@@ -49,6 +51,7 @@ Original concept: Chris Muller (Pro Hub Challenge)
 | de-DE | € | After (space) | 1.234,56 € |
 | fr-FR | € | After (space) | 1 234,56 € |
 | es-ES | € | After (space) | 1.234,56 € |
+| cs-CZ | Kč | After (space) | 1 234,56 Kč |
 | ja-JP | ¥ | Before | ¥1,234 |
 | pt-BR | R$ | Before | R$ 1.234,56 |
 | ko-KR | ₩ | Before | ₩1,234 |
@@ -62,6 +65,7 @@ Original concept: Chris Muller (Pro Hub Challenge)
 | US/CA | Street, City, State ZIP | 123 Main St, Austin, TX 78701 |
 | UK | Street, City, Postcode | 10 Downing St, London, SW1A 2AA |
 | DE/AT | Street Nr, PLZ City | Hauptstr. 1, 10115 Berlin |
+| CZ | Street Nr, PSČ City | Václavské náměstí 1, 110 00 Praha |
 | FR | Street, Code Postal City | 1 Rue de Rivoli, 75001 Paris |
 | JP | Postal City District Street | 〒100-0001 東京都千代田区千代田1-1 |
 
@@ -72,6 +76,7 @@ Original concept: Chris Muller (Pro Hub Challenge)
 | US | +1 (XXX) XXX-XXXX | +1 (512) 555-0123 |
 | UK | +44 XXXX XXXXXX | +44 2071 234567 |
 | DE | +49 XXX XXXXXXX | +49 30 12345678 |
+| CZ | +420 XXX XXX XXX | +420 123 456 789 |
 | FR | +33 X XX XX XX XX | +33 1 23 45 67 89 |
 | JP | +81 X-XXXX-XXXX | +81 3-1234-5678 |
 
@@ -85,6 +90,7 @@ Original concept: Chris Muller (Pro Hub Challenge)
 | Italian | +15-25% | Moderate expansion |
 | Portuguese | +15-25% | Moderate expansion |
 | Dutch | +10-20% | Slight expansion |
+| Czech | -5 to +5% | Roughly parity; highly inflected, compresses slightly |
 | Japanese | -10-25% | Contraction (more compact) |
 | Korean | -10-20% | Contraction |
 | Chinese | -20-30% | Significant contraction |

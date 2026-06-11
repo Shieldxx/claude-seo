@@ -52,9 +52,9 @@ in case a recipe needs a specific call.
 
 ## Overview
 
-Claude SEO is a Tier 4 SEO analysis skill with 25 sub-skills (21 core + 1 orchestrator +
-1 framework integration + 2 extension mirrors), 18 sub-agents (15 core + 1 framework
-integration + 2 extension mirrors), and 30 Python execution scripts.
+Claude SEO is a Tier 4 SEO analysis skill with 26 sub-skills (22 core + 1 orchestrator +
+1 framework integration + 2 extension mirrors), 19 sub-agents (16 core + 1 framework
+integration + 2 extension mirrors), and 31 Python execution scripts.
 
 ## Quick Reference
 
@@ -80,6 +80,8 @@ integration + 2 extension mirrors), and 30 Python execution scripts.
 | `/seo local <url>` | Local SEO analysis (GBP, citations, reviews) |
 | `/seo maps [cmd] [args]` | Maps intelligence (geo-grid, GBP audit, competitors) |
 | `/seo hreflang <url>` | Hreflang/i18n SEO audit, cultural profiles, content parity |
+| `/seo eu <url>` | EU compliance: GDPR/cookie consent, legal pages, business identity schema |
+| `/seo eu cz <url>` | EU audit + Czech market (Seznam, Zbozi/Heureka, cs-CZ, citations) |
 | `/seo google [cmd] [url]` | Google SEO APIs (GSC, PageSpeed, CrUX, Indexing, GA4) |
 | `/seo backlinks <url>` | Backlink profile analysis |
 | `/seo backlinks setup` | Setup free backlink APIs |
@@ -129,7 +131,7 @@ bash install.sh
 ## Architecture
 
 ```
-skills/                    # 25 sub-skills (auto-discovered)
+skills/                    # 26 sub-skills (auto-discovered)
   seo/SKILL.md            # Main orchestrator + routing
   seo-cluster/            # Semantic clustering (v1.9.0)
   seo-sxo/                # Search Experience Optimization (v1.9.0)
@@ -147,14 +149,15 @@ skills/                    # 25 sub-skills (auto-discovered)
   seo-maps/               # Maps intelligence
   seo-plan/               # Strategic planning
   seo-hreflang/           # International SEO
+  seo-eu/                 # EU & Czech compliance + market
   seo-google/             # Google APIs
   seo-backlinks/          # Backlink analysis
   seo-programmatic/       # Programmatic SEO
   seo-competitor-pages/   # Competitor pages
   seo-dataforseo/         # DataForSEO (extension)
   seo-image-gen/          # AI images (extension)
-agents/                    # 18 subagents
-scripts/                   # 30 Python scripts
+agents/                    # 19 subagents
+scripts/                   # 31 Python scripts
 schema/                    # JSON-LD templates
 extensions/                # Optional add-ons (DataForSEO, Firecrawl, Banana, ASO)
 ```

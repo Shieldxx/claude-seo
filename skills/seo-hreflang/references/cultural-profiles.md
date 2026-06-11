@@ -69,6 +69,25 @@ Original concept: Chris Muller (Pro Hub Challenge)
 | Brand Substitution | Amazon → Rakuten, Google Shopping → Yahoo! Shopping Japan |
 | Word Contraction | -10-25% vs English (Japanese is more compact) |
 
+## Czech (CS, cs-CZ)
+
+| Dimension | Guideline |
+|-----------|-----------|
+| Formality | Medium-high. "Vykání" (formal vy) is the business default; "tykání" only for casual/youth brands. |
+| Humor | Dry, ironic humor is appreciated but keep it professional in B2B. |
+| CTA Style | Direct but polite. "Vyzkoušejte zdarma", "Zjistit více" work; avoid pushy "Kup teď hned!". |
+| Trust Signals | IČO/DIČ in footer, Heureka "Ověřeno zákazníky", Zboží.cz "Ověřený obchod", ČOI, recenze/reference. |
+| Legal | GDPR + ePrivacy (dozor ÚOOÚ). Zásady ochrany osobních údajů, Zásady cookies, (e-shop) Obchodní podmínky + 14denní odstoupení. No single "Impressum"; identity sits in footer / obchodní podmínky. |
+| Number Format | 1 234,56 (space for thousands, comma for decimal) |
+| Date Format | DD. MM. RRRR (1. 1. 2026) |
+| Currency | CZK as "Kč" after the amount with a space (1 234 Kč); round prices often "1 234,- Kč" |
+| Color Symbolism | Blue = trust, Green = eco/nature, Red = action/sale (discounts) |
+| Brand Substitution | Amazon → Alza / Mall, Google Shopping → Zboží.cz / Heureka, Yelp → Firmy.cz |
+| Word Expansion | -5 to +5% vs English (Czech is highly inflected; compresses slightly) |
+
+Market-specific SEO (Seznam, SeznamBot, Zboží/Heureka feeds, Czech citations) is
+covered by the `seo-eu` skill (`references/czech-market-profile.md`).
+
 ## Default Profile (Unlisted Languages)
 
 When analyzing a locale without a pre-built profile above:
